@@ -386,38 +386,38 @@ _HTML = r"""<!DOCTYPE html>
 <title>Flamengo em Números · 2012-2026</title>
 <script src="assets/chart.umd.min.js"></script>
 <style>
-  :root { --vermelho:#E30613; --preto:#0d0d0d; --card:#161616; --borda:#262626; --texto:#eaeaea; --fraco:#9a9a9a; }
+  :root { --vermelho:#9b1c1c; --preto:#ffffff; --card:#fafafa; --borda:#d9d9d9; --texto:#1c1c1c; --fraco:#5c5c5c; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--preto); color:var(--texto);
-         font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
-  header { padding:56px 24px 32px; border-bottom:1px solid var(--borda);
-           background: radial-gradient(1200px 400px at 20% -10%, rgba(227,6,19,.35), transparent 60%); }
-  .wrap { max-width:1080px; margin:0 auto; }
-  h1 { font-size: clamp(30px, 5vw, 46px); margin:0 0 8px; letter-spacing:-.02em; }
-  h1 span { color: var(--vermelho); }
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+         font-size:15px; line-height:1.6; }
+  header { padding:40px 24px 24px; border-bottom:1px solid var(--borda); }
+  .wrap { max-width:1040px; margin:0 auto; }
+  h1 { font-size:31px; margin:0 0 8px; letter-spacing:0; font-weight:600; }
+  h1 span { color: inherit; }
   .sub { color:var(--fraco); max-width:70ch; line-height:1.6; margin:0; }
-  main { padding: 32px 24px 80px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:28px 0 40px; }
-  .card { background:var(--card); border:1px solid var(--borda); border-radius:14px; padding:18px; }
-  .card .n { font-size:26px; font-weight:700; }
-  .card .l { color:var(--fraco); font-size:12.5px; margin-top:6px; line-height:1.4; }
-  section { margin: 44px 0; }
-  h2 { font-size:19px; margin:0 0 6px; }
+  main { padding: 32px 24px 64px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:24px 0 36px; }
+  .card { background:var(--card); border:1px solid var(--borda); border-radius:0; padding:14px 16px; }
+  .card .n { font-size:21px; font-weight:600; }
+  .card .l { color:var(--fraco); font-size:12.5px; margin-top:4px; line-height:1.4; }
+  section { margin: 40px 0; }
+  h2 { font-size:19px; margin:0 0 6px; font-weight:600; }
   .nota { color:var(--fraco); font-size:14px; margin:0 0 16px; line-height:1.6; max-width:80ch; }
-  .grafico { background:var(--card); border:1px solid var(--borda); border-radius:14px; padding:18px; }
+  .grafico { background:var(--card); border:1px solid var(--borda); border-radius:0; padding:16px; }
   canvas { max-height: 380px; }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { text-align:right; padding:9px 10px; border-bottom:1px solid var(--borda); }
+  table { width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric: tabular-nums; }
+  th, td { text-align:right; padding:8px 10px; border-bottom:1px solid var(--borda); }
   th:first-child, td:first-child { text-align:left; }
-  th { color:var(--fraco); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; }
-  tbody tr:hover { background:#1c1c1c; }
-  .destaque { color:var(--vermelho); font-weight:700; }
+  th { color:var(--fraco); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; }
+  tbody tr:hover { background:#f2f2f2; }
+  .destaque { color:var(--vermelho); font-weight:600; }
   .duas { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
-  .duas h3 { font-size:14px; margin:0 0 10px; color:var(--fraco); text-transform:uppercase;
-             letter-spacing:.05em; font-weight:600; }
+  .duas h3 { font-size:12px; margin:0 0 10px; color:var(--fraco); text-transform:uppercase;
+             letter-spacing:.04em; font-weight:600; }
   .duas table { font-size:13.5px; }
-  footer { border-top:1px solid var(--borda); padding:24px; color:var(--fraco); font-size:13px; }
-  a { color:var(--vermelho); }
+  footer { border-top:1px solid var(--borda); padding:20px 24px; color:var(--fraco); font-size:13px; }
+  a { color:#1d4e79; }
 </style>
 </head>
 <body>
@@ -488,9 +488,9 @@ _HTML = r"""<!DOCTYPE html>
 
 <script>
 const D = __DADOS__;
-const VERM = '#E30613', CINZA = '#8a8a8a';
-Chart.defaults.color = '#b9b9b9';
-Chart.defaults.borderColor = '#262626';
+const VERM = '#9b1c1c', CINZA = '#8a8a8a';
+Chart.defaults.color = '#7a7a7a';
+Chart.defaults.borderColor = '#e0e0e0';
 Chart.defaults.font.family = 'ui-sans-serif, system-ui, sans-serif';
 
 const f = (n, d=1) => n.toLocaleString('pt-BR', {minimumFractionDigits:d, maximumFractionDigits:d});
@@ -545,7 +545,7 @@ new Chart(document.getElementById('c1'), {
       tooltip:{callbacks:{afterBody:(i)=>`${D.temporadas[i[0].dataIndex].posicao}º lugar · `+
         `${f(D.temporadas[i[0].dataIndex].aproveitamento)}% de aproveitamento`}}},
     layout:{padding:{top:24}},
-    scales:{y:{beginAtZero:true, grid:{color:'#222'}}, x:{grid:{display:false}}}}
+    scales:{y:{beginAtZero:true, grid:{color:'#ececec'}}, x:{grid:{display:false}}}}
 });
 
 const freq = [...D.confrontos].sort((a,b)=>b.jogos-a.jogos).reverse();
@@ -560,7 +560,7 @@ new Chart(document.getElementById('c2'), {
   options:{ indexAxis:'y', plugins:{legend:{labels:{boxWidth:12}},
       tooltip:{callbacks:{afterBody:(i)=>`${freq[i[0].dataIndex].jogos} jogos · `+
         `${f(freq[i[0].dataIndex].aproveitamento)}% de aproveitamento`}}},
-    scales:{x:{stacked:true, grid:{color:'#222'}}, y:{stacked:true, grid:{display:false}}}}
+    scales:{x:{stacked:true, grid:{color:'#ececec'}}, y:{stacked:true, grid:{display:false}}}}
 });
 
 const rivais = D.rivais.filter(r=>r.serie.length>0);
@@ -572,26 +572,26 @@ new Chart(document.getElementById('c3'), {
       data:D.meta.temporadas.map(t=>{
         const p = r.serie.find(s=>s.temporada===t); return p ? p.pontos : null;
       }),
-      borderColor: r.time==='Flamengo RJ' ? VERM : '#5c5c5c',
+      borderColor: r.time==='Flamengo RJ' ? VERM : '#7a7a7a',
       borderWidth: r.time==='Flamengo RJ' ? 3 : 1.2,
       pointRadius: r.time==='Flamengo RJ' ? 3 : 2,
       tension:.25, spanGaps:false
     }))},
   options:{ plugins:{legend:{labels:{boxWidth:12, filter:(l)=>true}}},
-    scales:{y:{grid:{color:'#222'}}, x:{grid:{display:false}}}}
+    scales:{y:{grid:{color:'#ececec'}}, x:{grid:{display:false}}}}
 });
 
 new Chart(document.getElementById('c4'), {
   type:'line',
   data:{ labels:D.forma_movel.map(x=>x.n),
     datasets:[{label:'Pontos nos últimos 10 jogos', data:D.forma_movel.map(x=>x.pts10),
-      borderColor:VERM, backgroundColor:'rgba(227,6,19,.16)', fill:true,
+      borderColor:VERM, backgroundColor:'rgba(155,28,28,.12)', fill:true,
       pointRadius:0, borderWidth:1.3, tension:.15}]},
   options:{ plugins:{legend:{display:false},
       tooltip:{callbacks:{title:(i)=>`Partida #${D.forma_movel[i[0].dataIndex].n} · `+
         `${D.forma_movel[i[0].dataIndex].t}`, label:(i)=>`${i.parsed.y} pontos`}}},
     scales:{x:{ticks:{maxTicksLimit:12}, grid:{display:false}},
-      y:{beginAtZero:true, max:30, grid:{color:'#222'}}}}
+      y:{beginAtZero:true, max:30, grid:{color:'#ececec'}}}}
 });
 
 const cols = ['Temporada','Pos.','Pts','J','V','E','D','GP','GC','SG','Aprov.','Média liga'];
