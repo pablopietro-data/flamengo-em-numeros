@@ -223,7 +223,7 @@ new Chart(document.getElementById('c4'), {
   options:{ plugins:{legend:{display:false},
       tooltip:{callbacks:{title:(i)=>`Partida #${D.forma_movel[i[0].dataIndex].n} · `+
         `${D.forma_movel[i[0].dataIndex].t}`, label:(i)=>`${i.parsed.y} pontos`}}},
-    scales:{x:{ticks:{maxTicksLimit:12}, grid:{display:false}},
+    scales:{x:{ticks:{maxTicksLimit:12, autoSkipPadding:14}, grid:{display:false}},
       y:{beginAtZero:true, max:30, grid:{color:'#2a2a30'}}}}
 });
 
