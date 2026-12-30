@@ -386,45 +386,52 @@ _HTML = r"""<!DOCTYPE html>
 <title>Flamengo em Números · 2012-2026</title>
 <script src="assets/chart.umd.min.js"></script>
 <style>
-  :root{--vermelho:#E30613;--preto:#111111;--card:#ffffff;--borda:#e2e2e2;--texto:#111111;--fraco:#6b6b6b;}
+  :root{--bg:#0e0e10;--bg2:#131316;--card:#17171a;--line:#2a2a30;--ink:#f4f4f6;--ink2:#c8c8ce;
+        --muted:#8f8f98;--faint:#6d6d76;--vermelho:#e30613;--vermelho2:#ff3b46;
+        --shadow:0 1px 2px rgba(0,0,0,.5);}
   *{box-sizing:border-box}
-  body{margin:0;background:#fff;color:var(--texto);
-       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6}
-  header{padding:64px 28px 30px;border-bottom:4px solid var(--preto)}
-  .wrap{max-width:1140px;margin:0 auto}
-  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,6vw,66px);margin:0 0 16px;letter-spacing:-.02em;font-weight:400;line-height:1.02}
-  h1 span{color:var(--vermelho);font-style:italic}
-  .sub{color:#3a3a3a;max-width:760px;font-size:19px;line-height:1.55;margin:0}
-  main{padding:40px 28px 96px}
-  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 0 56px}
-  .card{background:none;border:0;border-top:3px solid var(--preto);border-radius:0;padding:12px 0 0}
-  .card:nth-child(-n+2){grid-column:span 2;border-top-color:var(--vermelho)}
-  .card .n{font-family:Georgia,serif;font-size:26px;font-weight:400;line-height:1.1}
-  .card:nth-child(-n+2) .n{font-size:52px;line-height:1}
-  .card .l{color:var(--fraco);font-size:12px;margin-top:6px;line-height:1.4;text-transform:uppercase;letter-spacing:.08em}
-  section{margin:0 0 64px;padding-top:26px;border-top:1px solid var(--borda)}
-  h2{font-family:Georgia,serif;font-size:30px;margin:0 0 10px;font-weight:400;letter-spacing:-.01em}
-  .nota{color:#3a3a3a;font-size:17px;margin:0 0 26px;line-height:1.55;max-width:780px}
-  .grafico{background:none;border:0;border-top:1px solid var(--borda);border-radius:0;padding:14px 0 0}
-  canvas{max-height:380px}
-  table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-  th,td{text-align:right;padding:10px 12px 10px 0;border-bottom:1px solid var(--borda)}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  header{background:var(--bg2);border-bottom:1px solid var(--line);border-top:3px solid var(--vermelho);padding:18px 22px 16px}
+  .wrap{max-width:1380px;margin:0 auto}
+  h1{font-family:inherit;font-size:24px;font-weight:660;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
+  h1 span{color:var(--vermelho2);font-style:normal}
+  .sub{color:var(--ink2);max-width:920px;font-size:13.5px;line-height:1.55;margin:0 0 12px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--ink2)}
+  .meta>span{border:1px solid var(--line);border-radius:6px;padding:5px 9px;background:#191a1e}
+  .meta b{color:var(--ink);font-weight:600}
+  main{padding:18px 22px 40px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 15px 13px;box-shadow:var(--shadow)}
+  .card:nth-child(-n+2){grid-column:span 2;border-top:3px solid var(--vermelho)}
+  .card .n{font-family:inherit;font-size:24px;font-weight:660;line-height:1.1;letter-spacing:-.02em}
+  .card:nth-child(-n+2) .n{font-size:34px}
+  .card .l{color:var(--muted);font-size:10.5px;margin-top:6px;line-height:1.4;text-transform:uppercase;letter-spacing:.06em}
+  section{margin:0 0 16px;padding:0;border-top:0}
+  h2{font-family:inherit;font-size:15px;font-weight:650;margin:0 0 2px;letter-spacing:-.005em}
+  .nota{color:var(--muted);font-size:12px;margin:0 0 10px;line-height:1.5;max-width:920px}
+  .grafico{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 16px 13px;box-shadow:var(--shadow)}
+  canvas{max-height:340px}
+  table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+  th,td{text-align:right;padding:7px 10px 7px 0;border-bottom:1px solid #24242a;white-space:nowrap}
   th:first-child,td:first-child{text-align:left}
-  th{color:var(--fraco);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;border-bottom:2px solid var(--preto)}
-  tbody tr:hover{background:#fafafa}
-  .destaque{color:var(--vermelho);font-weight:600}
-  .duas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-  .duas h3{font-size:11px;margin:0 0 10px;color:var(--fraco);text-transform:uppercase;letter-spacing:.14em;font-weight:700}
-  .duas table{font-size:13.5px}
-  footer{border-top:4px solid var(--preto);padding:20px 28px;color:var(--fraco);font-size:12.5px}
-  a{color:var(--vermelho)}
-  @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.card:nth-child(-n+2){grid-column:span 1}.card:nth-child(-n+2) .n{font-size:30px}.duas{grid-template-columns:1fr}}
+  th{color:var(--muted);font-weight:650;font-size:10px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+  tbody tr:hover{background:#1d1d22}
+  .destaque{color:var(--vermelho2);font-weight:600}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .duas h3{font-size:10.5px;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:650}
+  .duas table{font-size:12px}
+  footer{border-top:1px solid var(--line);background:var(--bg2);padding:16px 22px;color:var(--faint);font-size:11px}
+  a{color:var(--vermelho2);text-decoration:none}
+  @media(max-width:1080px){.cards{grid-template-columns:1fr 1fr}.card:nth-child(-n+2){grid-column:span 2}.duas{grid-template-columns:1fr}}
+  @media(max-width:640px){.cards{grid-template-columns:1fr}.card:nth-child(-n+2){grid-column:span 1}.card:nth-child(-n+2) .n{font-size:26px}main{padding:14px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <h1>Flamengo em <span>Números</span></h1>
   <p class="sub" id="sub"></p>
+  <div class="meta" id="meta"></div>
 </div></header>
 
 <main class="wrap">
@@ -489,12 +496,17 @@ _HTML = r"""<!DOCTYPE html>
 
 <script>
 const D = __DADOS__;
-const VERM = '#E30613', CINZA = '#8a8a8a';
-Chart.defaults.color = '#b9b9b9';
-Chart.defaults.borderColor = '#262626';
+const VERM = '#e30613', CINZA = '#8f8f98';
+Chart.defaults.color = '#8f8f98';
+Chart.defaults.borderColor = '#2a2a30';
 Chart.defaults.font.family = 'ui-sans-serif, system-ui, sans-serif';
 
 const f = (n, d=1) => n.toLocaleString('pt-BR', {minimumFractionDigits:d, maximumFractionDigits:d});
+document.getElementById('meta').innerHTML =
+  '<span><b>' + D.total.jogos + ' partidas</b> de Série A</span>' +
+  '<span><b>' + D.meta.temporadas[0] + '–' + D.meta.temporadas[D.meta.temporadas.length-1] + '</b></span>' +
+  '<span>' + D.meta.fonte + '</span>' +
+  '<span>Atualizado ' + D.meta.atualizado.split('-').reverse().join('/') + '</span>';
 document.getElementById('sub').textContent =
   `Todas as ${D.total.jogos} partidas do Flamengo no ${D.meta.competicao} entre ` +
   `${D.meta.temporadas[0]} e ${D.meta.temporadas[D.meta.temporadas.length-1]}: ` +
@@ -540,13 +552,13 @@ new Chart(document.getElementById('c1'), {
       {label:'Pontos do Flamengo', data:D.temporadas.map(t=>t.pontos),
        backgroundColor:VERM, borderRadius:5},
       {label:'Média da liga', data:D.temporadas.map(t=>t.media_liga), type:'line',
-       borderColor:CINZA, borderDash:[6,5], pointRadius:3, borderWidth:1.6, tension:.2}
+       borderColor:CINZA, backgroundColor:CINZA, pointBackgroundColor:CINZA, borderDash:[6,5], pointRadius:3, borderWidth:1.6, tension:.2}
     ]},
   options:{ plugins:{legend:{position:'bottom', labels:{boxWidth:12}},
       tooltip:{callbacks:{afterBody:(i)=>`${D.temporadas[i[0].dataIndex].posicao}º lugar · `+
         `${f(D.temporadas[i[0].dataIndex].aproveitamento)}% de aproveitamento`}}},
     layout:{padding:{top:24}},
-    scales:{y:{beginAtZero:true, grid:{color:'#222'}}, x:{grid:{display:false}}}}
+    scales:{y:{beginAtZero:true, grid:{color:'#2a2a30'}}, x:{grid:{display:false}}}}
 });
 
 const freq = [...D.confrontos].sort((a,b)=>b.jogos-a.jogos).reverse();
@@ -555,13 +567,13 @@ new Chart(document.getElementById('c2'), {
   data:{ labels:freq.map(c=>c.adversario),
     datasets:[
       {label:'Vitórias', data:freq.map(c=>c.vitorias), backgroundColor:VERM},
-      {label:'Empates', data:freq.map(c=>c.empates), backgroundColor:'#6b6b6b'},
-      {label:'Derrotas', data:freq.map(c=>c.derrotas), backgroundColor:'#2f2f2f'}
+      {label:'Empates', data:freq.map(c=>c.empates), backgroundColor:'#8e8f96'},
+      {label:'Derrotas', data:freq.map(c=>c.derrotas), backgroundColor:'#4b4c55'}
     ]},
   options:{ indexAxis:'y', plugins:{legend:{labels:{boxWidth:12}},
       tooltip:{callbacks:{afterBody:(i)=>`${freq[i[0].dataIndex].jogos} jogos · `+
         `${f(freq[i[0].dataIndex].aproveitamento)}% de aproveitamento`}}},
-    scales:{x:{stacked:true, grid:{color:'#222'}}, y:{stacked:true, grid:{display:false}}}}
+    scales:{x:{stacked:true, grid:{color:'#2a2a30'}}, y:{stacked:true, grid:{display:false}}}}
 });
 
 const rivais = D.rivais.filter(r=>r.serie.length>0);
@@ -578,8 +590,8 @@ new Chart(document.getElementById('c3'), {
       pointRadius: r.time==='Flamengo RJ' ? 3 : 2,
       tension:.25, spanGaps:false
     }))},
-  options:{ plugins:{legend:{labels:{boxWidth:12, filter:(l)=>true}}},
-    scales:{y:{grid:{color:'#222'}}, x:{grid:{display:false}}}}
+  options:{ plugins:{legend:{labels:{boxWidth:14, usePointStyle:true, pointStyle:'line', filter:(l)=>true}}},
+    scales:{y:{grid:{color:'#2a2a30'}}, x:{grid:{display:false}}}}
 });
 
 new Chart(document.getElementById('c4'), {
@@ -592,7 +604,7 @@ new Chart(document.getElementById('c4'), {
       tooltip:{callbacks:{title:(i)=>`Partida #${D.forma_movel[i[0].dataIndex].n} · `+
         `${D.forma_movel[i[0].dataIndex].t}`, label:(i)=>`${i.parsed.y} pontos`}}},
     scales:{x:{ticks:{maxTicksLimit:12}, grid:{display:false}},
-      y:{beginAtZero:true, max:30, grid:{color:'#222'}}}}
+      y:{beginAtZero:true, max:30, grid:{color:'#2a2a30'}}}}
 });
 
 const cols = ['Temporada','Pos.','Pts','J','V','E','D','GP','GC','SG','Aprov.','Média liga'];
